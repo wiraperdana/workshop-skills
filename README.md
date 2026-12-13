@@ -50,7 +50,15 @@ Input `contoh-suara` diterima oleh semua skill penulis. Skill mengambil pola sua
 python3 -I scripts/audit_deck.py <deck.pptx> --mode normal
 ```
 
-Skrip ini hanya memakai pustaka standar Python. Ia menandai kisi kartu teks, teks layar yang melebihi batas mode, slide tanpa naskah bicara, dan gambar besar yang dipakai ulang. Kode keluar 1 berarti deck wajib direvisi. Tandanya adalah petunjuk, dan putusan akhir tetap dibuat dari render setiap slide.
+Skrip ini hanya memakai pustaka standar Python. Ia menandai kisi kartu teks, teks layar yang melebihi batas mode, slide tanpa naskah bicara, dan gambar besar yang dipakai ulang. Kotak yang disertai panah atau ilustrasi diberi tanda sendiri, supaya diagram tidak dihitung sebagai kisi kartu. Kode keluar 1 berarti deck wajib direvisi. Tandanya adalah petunjuk, dan putusan akhir tetap dibuat dari render setiap slide.
+
+## Render tanpa PowerPoint
+
+```bash
+python3 -I scripts/render_deck.py <deck.pptx> <folder> --lembar 8
+```
+
+Skrip ini merender setiap slide menjadi PNG lewat DeckCraft di macOS. Letak aplikasi bisa diganti lewat variabel lingkungan `DECKCRAFT`. Lembar kontak memerlukan Pillow.
 
 ## Template PowerPoint
 
@@ -73,6 +81,7 @@ Tiga kasus uji berbahan sintetis tersedia di `skills/buat-outline/evals/` dan `s
 | [pola-visual.md](references/pola-visual.md) | Dua belas pola visual, arah gambar, klise, templat prompt, audit multimedia |
 | [visual-production.md](references/visual-production.md) | Definisi infografis penjelas, produksi, dan pemeriksaan hasil |
 | [sources-and-citations.md](references/sources-and-citations.md) | Pemetaan bukti dan cara menampilkan sumber |
+| [sumber-gambar.md](references/sumber-gambar.md) | Inventaris isi, ukuran slide, teks terpotong, dan koreksi untuk sumber berupa gambar |
 | [agent-harness-curriculum.md](references/agent-harness-curriculum.md) | Cakupan materi untuk workshop tentang agent |
 ## Deck acuan
 

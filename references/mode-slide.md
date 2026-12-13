@@ -32,15 +32,19 @@ python3 -I scripts/audit_deck.py <deck.pptx> --mode normal
 python3 -I scripts/audit_deck.py <deck.pptx> --mode detail
 ```
 
-Skrip menandai lima hal. Kode-kode di bawah adalah label deskriptif milik workshop-skills (K-261024-03), dan tempat rujukannya di sini.
+Skrip menandai tujuh hal. Kode-kode di bawah adalah label deskriptif milik workshop-skills (K-261024-03), dan tempat rujukannya di sini.
 
 | Kode | Arti | Menggagalkan gerbang? |
 |---|---|---|
-| `KISI_KARTU` | Tiga kotak teks atau lebih yang seukuran, tanpa gambar besar | Ya, bila melebihi 10% slide isi |
+| `KISI_KARTU` | Tiga kotak teks atau lebih yang seukuran, tanpa panah dan tanpa ilustrasi yang cukup | Ya, bila melebihi 10% slide isi |
+| `DIAGRAM?` | Kotak seukuran yang disertai sedikitnya dua panah atau satu grafik | Tidak, periksa di render |
+| `KARTU_BERGAMBAR?` | Kotak seukuran dengan ilustrasi berjumlah sedikitnya 12% luas slide. Ikon di bawah 2% tidak dihitung | Tidak, periksa di render |
 | `TEKS_n>batas` | Teks layar sebanyak n kata, melebihi batas mode | Ya |
 | `TANPA_NASKAH` | Slide notes kosong atau hanya berisi daftar sumber | Ya |
 | `GAMBAR_ULANG` | Gambar besar yang sama dipakai di beberapa slide | Tidak, periksa manual |
 | `TANPA_VISUAL?` | Slide tanpa gambar dan tanpa kisi kartu, mungkin hanya teks | Tidak, periksa manual |
+
+Dua tanda `DIAGRAM?` dan `KARTU_BERGAMBAR?` ditambahkan pada 13 Desember 2026. Sebelumnya semua kotak seukuran dihitung sebagai kisi kartu, sehingga diagram alur ikut menggagalkan gerbang dan hasilnya cenderung diabaikan. Bila `KISI_KARTU` masih melebihi 10%, baca daftarnya. Tabel, tanya jawab, dan rangkuman wajar tampil sebagai daftar. Sisanya digambar ulang sebagai infografis.
 
 Skrip hanya membaca teks native. Teks yang sudah menjadi piksel di dalam gambar tidak terhitung. Karena itu slide bergambar penuh pada mode Normal tetap diperiksa jumlah katanya lewat pembacaan visual. Tanda dari skrip adalah petunjuk. Putusan akhir apakah visual benar-benar menjelaskan tetap dibuat dari render setiap slide.
 

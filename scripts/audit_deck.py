@@ -42,6 +42,12 @@ MIN_SCRIPT_WORDS = 25
 SOURCE_LINE = re.compile(r"^\s*(sumber|source|ilustrasi|kredit|credit|foto|photo)\b", re.I)
 REFERENCE_NOTE = re.compile(r"(https?://|doi\.org|diakses|accessed|\bdoi\b|^sumber|^jalur)", re.I)
 REFERENCE_TITLE = re.compile(r"(referensi|rujukan|daftar pustaka|references|bibliograf)", re.I)
+# Kotak yang tersambung sedikitnya dua panah dibaca sebagai diagram: alur, hierarki, atau arsitektur.
+MIN_ARROWS = 2
+# Gambar di bawah 2% luas slide dianggap ikon. Ikon tidak mengubah kisi kartu menjadi infografis.
+MIN_PICTURE = 0.02
+# Jumlah luas ilustrasi yang membuat deret kotak dibaca sebagai rangkaian adegan bergambar.
+MIN_PICTURES_TOTAL = 0.12
 CARD_SHAPES = {"rect", "roundRect", "snip1Rect", "round1Rect", "round2SameRect"}
 
 
@@ -139,6 +145,7 @@ def audit_slide(zf, part, sw, sh):
             "paras": paras,
             "box": b,
             "is_title": ph is not None and ph.get("type") in ("title", "ctrTitle"),
+            "size": max((int(e.get("sz")) for e in sp.iter("{%s}rPr" % NS["a"]) if e.get("sz")), default=0),
         })
 
     def inside(inner, outer):
@@ -146,11 +153,12 @@ def audit_slide(zf, part, sw, sh):
         cx, cy = x + w / 2, y + h / 2
         return outer[0] <= cx <= outer[0] + outer[2] and outer[1] <= cy <= outer[1] + outer[3]
 
-    # Judul: placeholder judul bila ada, bila tidak ada pakai teks paling atas di 20% tinggi slide.
+    # Judul: placeholder judul bila ada. Bila tidak ada, pakai huruf terbesar di 20% bagian atas
+    # slide, karena teks paling atas bisa saja tab bagian atau nama acara.
     title_shape = next((s for s in text_shapes if s["is_title"]), None)
     if title_shape is None:
         top = [s for s in text_shapes if s["box"] and s["box"][1] < 0.2 * sh]
-        title_shape = min(top, key=lambda s: s["box"][1]) if top else None
+        title_shape = min(top, key=lambda s: (-s["size"], s["box"][1])) if top else None
     if title_shape is not None:
         title = " ".join(title_shape["paras"])
 
@@ -182,6 +190,16 @@ def audit_slide(zf, part, sw, sh):
         frac = (b[2] * b[3]) / area if b else 0.0
         pics.append((target, min(frac, 1.0)))
 
+    # Panah di konektor. Garis tanpa kepala panah, misalnya garis hias, tidak dihitung.
+    arrows = 0
+    for cx in root.iter("{%s}cxnSp" % NS["p"]):
+        ends = [cx.find(".//a:%s" % t, NS) for t in ("headEnd", "tailEnd")]
+        if any(e is not None and e.get("type", "none") != "none" for e in ends):
+            arrows += 1
+    charts = sum(1 for g in root.iter("{%s}graphicFrame" % NS["p"])
+                 if g.find(".//a:graphicData", NS) is not None
+                 and g.find(".//a:graphicData", NS).get("uri", "").endswith("/chart"))
+
     # Latar gambar yang dipasang lewat bg slide.
     bg = root.find(".//p:bg//a:blip", NS)
     if bg is not None:
@@ -206,6 +224,9 @@ def audit_slide(zf, part, sw, sh):
         "card_grid": card_grid,
         "pics": pics,
         "image_area": round(max((f for _, f in pics), default=0.0), 2),
+        "pictures_total": round(sum(f for _, f in pics if f >= MIN_PICTURE), 2),
+        "arrows": arrows,
+        "charts": charts,
         "script_words": script_words,
     }
 
@@ -236,14 +257,21 @@ def main():
         if not is_ref:
             content += 1
             if s["card_grid"] >= 3 and s["image_area"] < 0.35:
-                flags.append("KISI_KARTU")
+                # Kotak seukuran wajar di diagram dan rangkaian adegan. Keduanya diberi tanda
+                # tersendiri supaya tetap diperiksa di render, tanpa menggagalkan gerbang.
+                if s["arrows"] >= MIN_ARROWS or s["charts"]:
+                    flags.append("DIAGRAM?")
+                elif s["pictures_total"] >= MIN_PICTURES_TOTAL:
+                    flags.append("KARTU_BERGAMBAR?")
+                else:
+                    flags.append("KISI_KARTU")
             if s["body_words"] > limit:
                 flags.append("TEKS_%d>%d" % (s["body_words"], limit))
             if s["script_words"] < MIN_SCRIPT_WORDS:
                 flags.append("TANPA_NASKAH")
             if any(i in idx for idx in reused.values()):
                 flags.append("GAMBAR_ULANG")
-            if s["image_area"] == 0 and s["card_grid"] < 3:
+            if s["image_area"] == 0 and s["card_grid"] < 3 and not s["charts"] and s["arrows"] < MIN_ARROWS:
                 flags.append("TANPA_VISUAL?")
         rows.append({"slide": i, **{k: v for k, v in s.items() if k != "pics"}, "referensi": is_ref, "flags": flags})
 
@@ -254,6 +282,8 @@ def main():
     failed = grid_ratio > MAX_CARD_RATIO or over > 0 or no_script > 0
     summary = {
         "deck": args.deck, "mode": args.mode, "slides": len(slides), "slide_isi": content,
+        "diagram": sum("DIAGRAM?" in r["flags"] for r in rows),
+        "kartu_bergambar": sum("KARTU_BERGAMBAR?" in r["flags"] for r in rows),
         "kisi_kartu": grid, "rasio_kisi_kartu": round(grid_ratio, 2), "melebihi_batas_kata": over,
         "tanpa_naskah": no_script, "gambar_dipakai_ulang": reused, "lolos": not failed,
     }

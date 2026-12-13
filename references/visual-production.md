@@ -56,6 +56,12 @@ Sebelum membuat gambar, catat: **pola**, **pesan utama**, **hubungan yang harus 
 
 Tulis prompt berdasarkan fungsi slide, bukan kata kunci topik. Sebut rasio 16:9, palet, posisi ruang label, subjek, sudut kamera, suasana, **relasi visual yang harus terlihat**, dan hal yang harus dihindari. Contoh: untuk otorisasi sebelum akses, minta dua adegan berurutan dengan gerbang persetujuan yang jelas sebelum jalur data, bukan hanya gambar petugas dan ikon gembok. Untuk diagram dengan teks native, minta gambar tanpa teks, angka, logo, atau label final. Gunakan prompt tersendiri bagi setiap komposisi substantif dan catat gambar yang dipilih. Hindari pemakaian ulang ilustrasi yang sama pada banyak slide isi. Jangan menyalin gambar, identitas, data, atau konteks klien lain ke workshop baru.
 
+## Merender tanpa PowerPoint
+
+`scripts/render_deck.py` merender slide lewat control server DeckCraft di mesin yang sama. `--lembar 8` menyusun lembar kontak untuk pemeriksaan cepat, dan `--slides 3,7-9` merender sebagian slide sesudah perbaikan.
+
+Selalu buka hasilnya. Skrip render bisa berhasil secara teknis sambil menampilkan slide yang keliru, misalnya slide pertama yang berulang. Yang dicari di render: teks yang keluar dari kotaknya, panah yang melintasi label, gambar yang menyentuh logo, dan serpihan dari potongan gambar sebelahnya.
+
 ## Pemeriksaan hasil
 
 Jalankan gerbang `python3 -I scripts/audit_deck.py <deck.pptx> --mode <normal|detail>` lebih dulu. Perbaiki pelanggaran yang benar. Tanda pada diagram sumber yang dipertahankan diperiksa menurut [panduan adaptasi](adaptasi-slide-lama.md); laporkan hasil otomatis dan penilaian manual secara terpisah. Lalu render setiap slide dengan PowerPoint atau renderer PPTX yang setia, kemudian periksa pada ukuran presentasi. Catat jumlah slide infografis dan pengecualian. Periksa apakah visual memberi informasi sebelum teks dibaca, keterbacaan dari jarak proyeksi, keseimbangan ruang, kesalahan huruf, variasi komposisi, dan posisi sitasi. Cocokkan istilah, angka, arah panah, serta urutan proses dengan sumber. Pada adaptasi, pastikan ilustrasi dan seluruh bagian diagram sumber tetap ada. Tandai gambar generatif yang dapat disalahartikan sebagai bukti foto. Simpan aset, prompt, versi yang dipilih, dan keputusan audit visual. Pratinjau bentuk buatan skrip dapat membantu diagnosis, tetapi tidak menggantikan pemeriksaan render PPTX final.

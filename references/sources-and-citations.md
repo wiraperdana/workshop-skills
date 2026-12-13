@@ -11,6 +11,16 @@ Gunakan panduan ini saat membuat outline berisi klaim, slide, atau workbook. Bac
 5. Jika sumber tidak dapat diperiksa, tandai klaim `[UNVERIFIED]` dalam draft kerja dan cari sumber lain. Jangan tampilkan sitasi yang belum diperiksa sebagai referensi final. Bila dua dokumen otoritatif berbeda istilah, angka, atau status, minta keputusan Wira sebelum menulis klaim yang bergantung padanya.
 6. Untuk screenshot dashboard, catat tanggal dan jam yang tampak, metrik, unit, cakupan, pembilang, serta penyebut yang diketahui. Sebut sebagai cuplikan historis, bukan keadaan terkini. Jangan menyimpulkan tren, sebab, atau perbedaan tingkat adopsi dari proporsi kelompok tanpa data pembanding yang tepat.
 
+## Pemeriksaan retraksi
+
+DOI yang terbuka belum berarti papernya masih berlaku. Paper yang ditarik tetap punya DOI aktif. Periksa setiap referensi ilmiah sebelum deck diserahkan:
+
+- **DOI Crossref:** buka `https://api.crossref.org/works/<DOI>` dan baca `updated-by`, `relation`, serta judulnya.
+- **DOI arXiv:** periksa halaman abstraknya untuk keterangan `withdrawn`.
+- **Pembanding:** `is_retracted` di `https://api.openalex.org/works/doi:<DOI>`.
+
+Paper yang ditarik tidak dipakai sebagai pendukung klaim. Untuk paper yang dikoreksi, baca isi koreksinya dan cocokkan dengan angka yang dikutip. Referensi yang tidak bisa diperiksa dilaporkan sebagai belum diperiksa.
+
 ## Cara menampilkan sumber
 
 - Pada slide, tampilkan rujukan singkat di area bawah yang terbaca, misalnya `Sumber: Nama, tahun, hlm. 5` atau `Sumber: Organisasi, tahun, bagian 2`. Satu slide dapat memuat beberapa rujukan singkat jika klaimnya berasal dari sumber berbeda.

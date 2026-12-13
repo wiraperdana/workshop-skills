@@ -13,6 +13,16 @@ Hitung anggaran sebelum menulis storyboard, lalu tunjukkan ke pengguna.
 
 Anggaran ini mencegah kegagalan yang paling sering terjadi: deck berisi puluhan slide, gambar tidak cukup, lalu slide sisanya diam-diam diisi kisi kartu teks.
 
+## Jalur inti untuk deck panjang
+
+Deck rujukan yang lengkap sering lebih panjang daripada sesinya. Ratusan slide tetap berguna sebagai bahan pilihan, dan peserta tetap butuh satu alur yang selesai dalam waktunya. Sertakan tiga hal berikut:
+
+1. **Jalur inti.** Daftar nomor slide yang dibawakan, dihitung dari waktu presentasi. Slide lain ditandai sebagai pendalaman.
+2. **Titik latihan.** Sedikitnya satu latihan untuk setiap kemampuan yang dijadikan tujuan belajar, lengkap dengan waktu dan keluarannya. Pakai pola tugas latihan.
+3. **Titik potong.** Tempat sesi bisa dihentikan dengan utuh bila dibagi menjadi beberapa pertemuan.
+
+Bila durasi belum diketahui, sebutkan perkiraan waktu seluruh deck dan tawarkan jalur inti untuk satu sesi.
+
 ## Running example
 
 Pilih satu running example untuk seluruh sesi atau seri. Running example adalah satu tokoh atau satu kasus konkret yang muncul berulang dari awal sampai akhir, misalnya seorang warga yang gagal menyelesaikan satu layanan. Setiap konsep baru diperkenalkan tepat pada saat kasus itu membutuhkannya.

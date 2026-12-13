@@ -9,7 +9,7 @@ Baca [panduan bahasa dan pengajaran](../../references/language-and-teaching.md) 
 
 Baca [struktur workshop](../../references/workshop-structure.md), [aturan sumber](../../references/sources-and-citations.md), [cakupan harness agen](../../references/agent-harness-curriculum.md) bila topik agent relevan, dan [analisis deck contoh](../../references/FGD_Child_Safety-analysis.md) bila gaya deck itu diminta.
 
-Gunakan outline judul yang sudah disetujui jika ada. Jika belum ada, susun judul dari tema, audiens, durasi, dan sumber. Baca sumber yang relevan sebelum menulis detail. Pertahankan istilah, label, angka, dan status dari sumber. Tunjukkan konflik sumber kepada Wira sebelum memakai klaim yang bergantung padanya.
+Gunakan outline judul yang sudah disetujui jika ada. Jika belum ada, susun judul dari tema, audiens, durasi, dan sumber. Baca sumber yang relevan sebelum menulis detail. Bila sumbernya berupa gambar atau catatan tulisan tangan, ikuti [sumber berupa gambar](../../references/sumber-gambar.md) dan tulis inventarisnya lebih dulu. Pertahankan istilah, label, angka, dan status dari sumber. Tunjukkan konflik sumber kepada Wira sebelum memakai klaim yang bergantung padanya.
 
 Tetapkan mode lebih dulu menurut [mode slide](../../references/mode-slide.md). Mode **Normal** adalah default, dan mode Detail dipakai bila pengguna memintanya. Hitung anggaran slide dan pilih satu running example menurut [struktur workshop](../../references/workshop-structure.md). Susun setiap segmen dengan pola lima langkah: masalah konkret, contoh kerja, nama konsep, cek pemahaman, praktik.
 

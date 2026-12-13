@@ -15,6 +15,7 @@ Baca referensi ini sebelum mulai:
 - [struktur workshop](../../references/workshop-structure.md), untuk anggaran, running example, dan pola segmen
 - [pola visual](../../references/pola-visual.md) dan [produksi visual](../../references/visual-production.md)
 - [sumber dan sitasi](../../references/sources-and-citations.md)
+- [sumber berupa gambar](../../references/sumber-gambar.md), bila sumbernya PDF pindai, catatan tulisan tangan, atau foto
 - [cakupan harness agen](../../references/agent-harness-curriculum.md), bila topiknya agent
 - [analisis deck acuan](../../references/FGD_Child_Safety-analysis.md) dan [resep slide acuan](../../references/slide-recipes.md), bila pengguna meminta gaya deck acuan dan kedua berkas itu tersedia lokal
 
@@ -44,9 +45,17 @@ Ikuti proporsi slide lama dan sintesis baru yang diminta pengguna. Proporsi ters
 
 Baca sumber lengkap yang relevan. Susun daftar istilah kanonik beserta lokasi buktinya. Pisahkan capaian, rencana, contoh hipotetis, dan rekomendasi.
 
+Periksa lebih dulu apakah sumber punya lapisan teks. Bila tidak, ikuti [sumber berupa gambar](../../references/sumber-gambar.md) dan tulis inventaris semua bagian sebelum storyboard. Inventaris yang sama dipakai untuk sumber apa pun bila pengguna meminta isinya lengkap.
+
+Cocokkan definisi, kode, dan arah alur di sumber dengan rujukan resmi. Catat setiap koreksi.
+
 ### 2. Rancang alur dan anggaran
 
 Tetapkan waktu demonstrasi, praktik, pembahasan, dan diskusi lebih dulu. Lalu hitung anggaran slide dan gambar menurut [struktur workshop](../../references/workshop-structure.md). Untuk materi baru, pilih satu running example dan susun setiap segmen dengan pola lima langkah: masalah konkret, contoh kerja, nama konsep, cek pemahaman, praktik. Untuk adaptasi, pertahankan contoh serta alur visual sumber dan gunakan slide penghubung sesuai brief.
+
+Bila arti "satu poin" atau ukuran satu slide bisa ditafsirkan berbeda, pecah satu halaman sumber sebagai contoh dan tanyakan apakah pecahannya sesuai. Hitung jumlah slide dari inventaris.
+
+Bila deck melebihi waktu sesi, atau durasinya belum diketahui dan slidenya lebih dari 40, susun juga jalur inti menurut [struktur workshop](../../references/workshop-structure.md).
 
 ### 3. Tulis storyboard
 
@@ -60,7 +69,7 @@ Produksi tiga slide isi dari bagian yang berbeda, lengkap dengan gambar, teks na
 
 ### 5. Produksi penuh
 
-Untuk materi baru dan tambahan yang diminta, buat gambar dengan GPT Image untuk badan infografis slide konseptual, memakai templat prompt di [pola visual](../../references/pola-visual.md). Di Codex, pakai tool gambar bawaan sesuai skill `imagegen`. Di Claude Code, periksa koneksi GPT Image lebih dulu. API berbayar atau model gambar lain dipakai hanya dengan izin pengguna. Bila GPT Image tidak tersedia, buat infografis native yang setara fungsinya dan laporkan perbedaannya. Untuk slide adaptasi, rapikan objek yang sudah tersalin dan pertahankan visual asli.
+Untuk materi baru dan tambahan yang diminta, buat gambar dengan GPT Image untuk badan infografis slide konseptual, memakai templat prompt di [pola visual](../../references/pola-visual.md). Di Codex, pakai tool gambar bawaan sesuai skill `imagegen`. Di Claude Code, periksa koneksi GPT Image lebih dulu. API berbayar atau model gambar lain dipakai hanya dengan izin pengguna. Untuk deck dengan banyak adegan, minta beberapa adegan dalam satu lembar lalu potong, mengikuti bagian lembar ilustrasi di skill `claude-imagegen`. Cara ini menjaga gaya tetap seragam dan menghemat kuota. Bila GPT Image tidak tersedia, buat infografis native yang setara fungsinya dan laporkan perbedaannya. Untuk slide adaptasi, rapikan objek yang sudah tersalin dan pertahankan visual asli.
 
 Untuk deck baru, rakit PPTX 16:9 dari `templates/workshop-template.pptx` di folder skill ini, kecuali pengguna memberi template sendiri. Untuk adaptasi, terapkan template pada salinan slide sumber yang sudah lengkap. Pilih layout menurut pola visual, mengikuti tabel di [produksi visual](../../references/visual-production.md). Label, angka, rumus, panah berlabel, dan sitasi ditulis sebagai teks native di atas gambar, dekat objek yang dinamainya. Variasikan pola visual pada slide baru tanpa mengganti diagram sumber yang perlu dipertahankan.
 
@@ -72,23 +81,26 @@ Naskah ini yang membawa suara pembicara. Ikuti bagian suara dan tanda tulisan me
 
 ### 7. Pasang sitasi
 
+Verifikasi referensi ilmiah dengan skill `ref-verify` bila terpasang, termasuk status retraksinya. Bila tidak terpasang, jalankan pemeriksaan di [sumber dan sitasi](../../references/sources-and-citations.md). Laporkan referensi yang belum bisa diperiksa.
+
 Tampilkan rujukan singkat yang terbaca pada setiap slide dengan klaim bersumber. Rincian bibliografi masuk slide notes atau slide referensi. Kredit visual dipisah dari sitasi isi. Tandai ilustrasi AI dan contoh hipotetis bila bisa disangka bukti nyata. Sumber `[UNVERIFIED]` tetap di draft kerja dan tidak tampil sebagai sitasi final.
 
 ### 8. Audit, lalu serahkan
 
 1. Jalankan gerbang `python3 -I scripts/audit_deck.py <deck.pptx> --mode <normal|detail>` dari folder skill ini. Perbaiki pelanggaran yang benar. Untuk adaptasi, tangani tanda pada diagram asli menurut [panduan adaptasi](../../references/adaptasi-slide-lama.md). Nyatakan bila skrip masih gagal meskipun pemeriksaan manual mendukung pengecualian; jangan menyebutnya lolos otomatis.
-2. Render **setiap slide** di PowerPoint atau renderer PPTX yang setia. Klasifikasikan setiap slide sebagai infografis penjelas atau pengecualian, lalu hitung rasionya terhadap target 90%.
+2. Render **setiap slide** di PowerPoint atau renderer PPTX yang setia. Bila keduanya tidak ada dan DeckCraft terpasang, jalankan `python3 -I scripts/render_deck.py <deck.pptx> <folder> --lembar 8`. Buka hasilnya dan pastikan isinya slide yang dimaksud. Klasifikasikan setiap slide sebagai infografis penjelas atau pengecualian, lalu hitung rasionya terhadap target 90%.
 3. Baca ulang teks di dalam gambar dengan pembacaan visual, dan OCR bila tersedia.
 4. Jalankan uji lima detik, uji baca keras, dan uji tanda tulisan mesin dari [panduan bahasa](../../references/language-and-teaching.md) pada judul, label, dan naskah.
 5. Periksa daftar klise dan audit prinsip multimedia di [pola visual](../../references/pola-visual.md).
 6. Untuk adaptasi, cocokkan setiap hasil dengan slide asal. Periksa teks, ilustrasi, gambar, diagram, konektor, label, urutan, dan notes. Pemindahan satu kelompok diagram harus menjaga hubungan antarbagiannya.
+7. Untuk sumber yang punya inventaris, cocokkan setiap butir dengan slidenya. Isi kolom Slide dan Catatan sampai tidak ada baris kosong.
 
 Bila renderer PPTX tidak tersedia, katakan dengan jelas, dan tahan sebutan "siap presentasi" sampai ada pemeriksaan visual yang setara.
 
 ## Keluaran
 
-Simpan PPTX final di `_output/` scope kerja terdekat. Simpan juga sumber, gambar terpilih, dan prompt gambar agar deck bisa direvisi. Deck acuan tetap utuh. Bila pengguna meminta PDF pendamping, ekspor dari deck final lalu periksa jumlah dan tampilan halamannya.
+Simpan PPTX final di `_output/` scope kerja terdekat. Simpan juga sumber, gambar terpilih, dan prompt gambar agar deck bisa direvisi. Simpan inventaris sebagai `cek-kelengkapan_<nama>.md` bila dibuat. Deck acuan tetap utuh. Bila pengguna meminta PDF pendamping, ekspor dari deck final lalu periksa jumlah dan tampilan halamannya.
 
 Bila pengguna memberi `contoh-suara`, tanyakan di akhir apakah polanya perlu disimpan untuk run berikutnya, sesuai prosedur di [contoh suara](../../references/contoh-suara.md).
 
-Laporkan di akhir: mode, jumlah slide, rasio infografis, hasil gerbang audit, slide yang masih menjadi pengecualian beserta alasannya, dan keterbatasan produksi.
+Laporkan di akhir: mode, jumlah slide, rasio infografis, hasil gerbang audit, koreksi penting terhadap sumber, teks sumber yang hilang, slide yang masih menjadi pengecualian beserta alasannya, dan keterbatasan produksi.
