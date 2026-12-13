@@ -10,6 +10,8 @@ Hal berikut tidak dihitung: foto dekoratif di belakang judul, gambar hanya pada 
 
 ## Memilih cara membuat slide
 
+Untuk adaptasi materi presentasi lama, baca [panduan adaptasi slide lama](adaptasi-slide-lama.md). Mulai dari salinan utuh seluruh slide terpilih, lalu rapikan objeknya. Pertahankan ilustrasi, diagram, gambar, dan konektor sumber. Panduan generasi visual berikut berlaku untuk slide baru atau tambahan yang diminta pengguna.
+
 - Untuk konsep, proses, skenario, dan perbandingan yang memerlukan adegan, gunakan GPT Image sebagai **badan infografis**. Mintalah komposisi dengan ruang untuk penanda dan hubungan yang jelas. Satu gambar dapat mengisi slide atau bagian besar slide; label native menjadikan maknanya eksplisit. Gunakan tool gambar bawaan yang tersedia. Di Claude Code, periksa ketersediaan GPT Image. Jangan diam-diam berpindah ke API berbayar atau model lain.
 - Untuk angka, grafik, matriks, dan sistem yang harus presisi, gunakan bentuk atau chart PowerPoint native. Slide itu tetap harus menjelaskan pola atau hubungan, bukan menumpuk teks dalam kartu.
 - GPT Image boleh menghasilkan komposisi infografis penuh. Periksa setiap teks di dalam gambar dengan OCR dan pembacaan visual. Angka, istilah, nama, sitasi, serta panah berlabel yang penting sebaiknya native. Jika gambar salah secara semantik, regenerasi komposisinya. Menutup kesalahan dengan label kecil tidak cukup bila visual masih menyesatkan.
@@ -25,7 +27,7 @@ Font native yang tercantum di deck adalah `Inter Display` dan `Inter`. Periksa a
 
 ## Template PowerPoint
 
-Rakit deck dari `templates/workshop-template.pptx`, kecuali pengguna memberi template sendiri. Berkas `workshop-template.potx` berisi template yang sama untuk dipakai langsung di PowerPoint. `python-pptx` hanya bisa membuka versi `.pptx`.
+Untuk deck baru, rakit dari `templates/workshop-template.pptx`, kecuali pengguna memberi template sendiri. Untuk adaptasi, terapkan template pada salinan slide sumber yang sudah lengkap. Berkas `workshop-template.potx` berisi template yang sama untuk dipakai langsung di PowerPoint. `python-pptx` hanya bisa membuka versi `.pptx`.
 
 | Layout | Pola visual | Placeholder (idx) |
 |---|---|---|
@@ -56,4 +58,4 @@ Tulis prompt berdasarkan fungsi slide, bukan kata kunci topik. Sebut rasio 16:9,
 
 ## Pemeriksaan hasil
 
-Jalankan gerbang `python3 -I scripts/audit_deck.py <deck.pptx> --mode <normal|detail>` lebih dulu. Revisi setiap slide bertanda `KISI_KARTU`, `TEKS_`, `TANPA_NASKAH`, atau `GAMBAR_ULANG` sampai skrip lolos. Lalu render setiap slide dengan PowerPoint atau renderer PPTX yang setia, kemudian periksa pada ukuran presentasi. Catat jumlah slide infografis dan pengecualian. Tandai semua slide yang tampil seperti daftar atau kartu teks; revisi sebelum menyerahkan. Periksa apakah visual memberi informasi sebelum teks dibaca, keterbacaan dari jarak proyeksi, keseimbangan ruang, kesalahan huruf, variasi komposisi, dan posisi sitasi. Cocokkan istilah, angka, arah panah, serta urutan proses dengan sumber. Tandai gambar generatif yang dapat disalahartikan sebagai bukti foto. Simpan aset, prompt, versi yang dipilih, dan keputusan audit visual. Pratinjau bentuk buatan skrip dapat membantu diagnosis, tetapi tidak menggantikan pemeriksaan render PPTX final.
+Jalankan gerbang `python3 -I scripts/audit_deck.py <deck.pptx> --mode <normal|detail>` lebih dulu. Perbaiki pelanggaran yang benar. Tanda pada diagram sumber yang dipertahankan diperiksa menurut [panduan adaptasi](adaptasi-slide-lama.md); laporkan hasil otomatis dan penilaian manual secara terpisah. Lalu render setiap slide dengan PowerPoint atau renderer PPTX yang setia, kemudian periksa pada ukuran presentasi. Catat jumlah slide infografis dan pengecualian. Periksa apakah visual memberi informasi sebelum teks dibaca, keterbacaan dari jarak proyeksi, keseimbangan ruang, kesalahan huruf, variasi komposisi, dan posisi sitasi. Cocokkan istilah, angka, arah panah, serta urutan proses dengan sumber. Pada adaptasi, pastikan ilustrasi dan seluruh bagian diagram sumber tetap ada. Tandai gambar generatif yang dapat disalahartikan sebagai bukti foto. Simpan aset, prompt, versi yang dipilih, dan keputusan audit visual. Pratinjau bentuk buatan skrip dapat membantu diagnosis, tetapi tidak menggantikan pemeriksaan render PPTX final.

@@ -15,6 +15,8 @@ Gunakan panduan ini saat membuat outline berisi klaim, slide, atau workbook. Bac
 
 - Pada slide, tampilkan rujukan singkat di area bawah yang terbaca, misalnya `Sumber: Nama, tahun, hlm. 5` atau `Sumber: Organisasi, tahun, bagian 2`. Satu slide dapat memuat beberapa rujukan singkat jika klaimnya berasal dari sumber berbeda.
 - Simpan referensi lengkap beserta URL atau DOI terverifikasi pada catatan pembicara atau slide daftar referensi. Kaitkan tiap rujukan singkat dengan entri lengkapnya.
+- Untuk slide yang diambil dari presentasi lama, ikuti format atribusi pengguna. Jika formatnya author, tahun, dan event, tulis `Sumber: Nama Penulis (tahun) Nama Event`, tanpa kurung siku di sekitar nama event. Periksa nama event dan tahunnya dari sumber yang tersedia. Simpan file, versi, dan nomor slide asal di notes atau catatan pemetaan.
+- Atribusi presentasi lama menjelaskan asal materi. Pertahankan pula sitasi ilmiah yang mendukung klaimnya. Nama event tidak menggantikan verifikasi sumber ilmiah, dan judul file tidak otomatis menjadi nama event.
 - Untuk slide bergambar penuh, tambahkan rujukan sebagai kotak teks PowerPoint native di atas latar yang cukup kontras. Jangan meminta GPT Image menulis DOI, URL, nomor halaman, atau nama sumber. Periksa agar rujukan tidak menutupi isi penting.
 - Pisahkan kredit visual dari sitasi isi. Tandai `Ilustrasi dibuat dengan GPT Image` saat gambar generatif dapat disangka foto kejadian atau hasil sistem nyata. Foto lapangan, tangkapan layar, dan logo memakai kredit serta izin yang sesuai.
 - Beri label `contoh hipotetis` pada angka, antarmuka, atau skenario yang disusun untuk mengajar. Beri label `rencana` atau `usulan` pada fitur yang belum terbukti diterapkan.

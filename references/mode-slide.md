@@ -47,3 +47,9 @@ Skrip hanya membaca teks native. Teks yang sudah menjadi piksel di dalam gambar 
 ## Bila mode dicampur
 
 Satu deck boleh memakai mode Normal untuk sesi dan menyertakan beberapa slide Detail sebagai lampiran rujukan di akhir. Tandai slide lampiran itu di judulnya, lalu audit kedua bagian dengan mode masing-masing.
+
+## Bila isi slide lama harus dipertahankan
+
+Permintaan eksplisit untuk mempertahankan isi sumber utuh dapat memerlukan mode Detail pada slide yang padat, misalnya prompt lengkap. Nyatakan slide yang memakai Detail dan alasannya. Bila pengguna menentukan posisi slide tersebut dalam alur, pertahankan posisinya. Audit bagian Normal dan Detail dengan mode masing-masing. Pilihan ini mengikuti permintaan keutuhan isi, bukan alasan untuk menaikkan batas kata pada semua slide.
+
+Ikuti [panduan adaptasi slide lama](adaptasi-slide-lama.md) untuk penyalinan dan pemeriksaan visual. Tanda `KISI_KARTU` pada diagram asli yang memiliki kotak terhubung perlu penilaian manual. Keutuhan ilustrasi serta hubungan dalam diagram tetap dijaga. Catat pengecualian dan hasil skrip sebenarnya. Target proporsi infografis tidak membenarkan penggantian ilustrasi atau penghapusan isi sumber yang diminta pengguna untuk dipertahankan.
